@@ -1,13 +1,20 @@
-import NavBar from "./components/NavBar";
-import ItemListContainer from "./components/ItemListContainer";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import Navbar from "./components/NavBar";
+import ItemListContainer from "./containers/ItemListContainer";
+import ItemDetailContainer from "./containers/ItemDetailContainer";
 
-export default function App() {
+function App() {
   return (
-    <div className="min-h-screen bg-gray-100">
-      <NavBar />
-      <ItemListContainer greeting="Bienvenidos a la Taberda de MOE.
-      
-      Bueno, podria haber sido una situacion realmente fea, pero logre dispararle en la columna vertebral... Si, supongo que el proximo lugar que robe tendra que tener una rampa." />
-    </div>
+    <BrowserRouter>
+      <Navbar />
+      <Routes>
+        <Route path="/" element={<ItemListContainer />} />
+        <Route path="/category/:categoryId" element={<ItemListContainer />} />
+        <Route path="/item/:id" element={<ItemDetailContainer />} /> 
+        <Route path="*" element={<h1>404 - Página no encontrada</h1>} />
+      </Routes>
+    </BrowserRouter>
   );
 }
+
+export default App;
