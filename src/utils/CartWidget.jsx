@@ -10,7 +10,7 @@ export default function CartWidget() {
 
     if (total !== cartCount) {
       setAnimate(true);
-      setTimeout(() => setAnimate(false), 300); 
+      setTimeout(() => setAnimate(false), 300);
     }
 
     setCartCount(total);
