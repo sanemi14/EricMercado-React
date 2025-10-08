@@ -16,7 +16,9 @@ export default function NavBar() {
           <li><Link to="/category/snacks" className="hover:text-orange-500 transition">Snacks</Link></li>
           <li><Link to="/category/merch" className="hover:text-orange-500 transition">Merch</Link></li>
         </ul>
-        <CartWidget />
+        <Link to="/cart">
+          <CartWidget />
+        </Link>
       </div>
     </nav>
   );

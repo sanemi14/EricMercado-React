@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { addToCart } from "../utils/Cart";
 
-export default function ItemCount({ product, stock = 10, initial = 1 }) {
+export default function ItemCount({ product, stock = 10, initial = 1, onAdd }) {
   const [count, setCount] = useState(initial);
 
   const handleIncrement = () => {
@@ -15,6 +15,7 @@ export default function ItemCount({ product, stock = 10, initial = 1 }) {
   const handleAddToCart = () => {
     addToCart(product, count);
     alert(`Agregaste ${count} unidades de ${product.nombre} al carrito`);
+    if (onAdd) onAdd(); 
   };
 
   return (
