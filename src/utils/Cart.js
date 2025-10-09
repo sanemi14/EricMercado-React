@@ -3,7 +3,7 @@ export const getCart = () => {
   return cart ? JSON.parse(cart) : [];
 };
 
-export const addToCart = (product, quantity) => {
+export const addToCartLS = (product, quantity) => {
   const cart = getCart();
   const existing = cart.find((p) => p.id === product.id);
 

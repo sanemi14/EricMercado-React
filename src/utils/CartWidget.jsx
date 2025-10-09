@@ -1,5 +1,5 @@
 import { useContext } from "react";
-import { CartContext } from "../utils/CartContext";
+import { CartContext } from "./CartContext";
 
 export default function CartWidget() {
   const { totalItems } = useContext(CartContext);

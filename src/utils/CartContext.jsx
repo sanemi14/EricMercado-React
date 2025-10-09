@@ -1,38 +1,37 @@
 import { createContext, useState, useEffect } from "react";
+import { getCart, addToCartLS } from "./cart";
 
 export const CartContext = createContext();
 
-export function CartProvider({ children }) {
-  const [cart, setCart] = useState(() => {
-    const savedCart = localStorage.getItem("cart");
-    return savedCart ? JSON.parse(savedCart) : [];
-  });
+export const CartProvider = ({ children }) => {
+  const [cart, setCart] = useState(getCart());
 
   useEffect(() => {
-    localStorage.setItem("cart", JSON.stringify(cart));
-  }, [cart]);
+    setCart(getCart());
+  }, []);
 
   const addToCart = (product, quantity) => {
-    setCart(prev => {
-      const existing = prev.find(p => p.id === product.id);
-      if (existing) {
-        return prev.map(p => p.id === product.id ? { ...p, quantity: p.quantity + quantity } : p);
-      }
-      return [...prev, { ...product, quantity }];
-    });
+    addToCartLS(product, quantity);
+    setCart(getCart());
   };
 
-  const removeFromCart = (productId) => {
-    setCart(prev => prev.filter(p => p.id !== productId));
+  const removeItem = (id) => {
+    const newCart = cart.filter(item => item.id !== id);
+    setCart(newCart);
+    localStorage.setItem("cart", JSON.stringify(newCart));
   };
 
-  const clearCart = () => setCart([]);
+  const clearCart = () => {
+    setCart([]);
+    localStorage.removeItem("cart");
+  };
 
+  const totalPrice = cart.reduce((acc, item) => acc + item.precio * item.quantity, 0);
   const totalItems = cart.reduce((acc, item) => acc + item.quantity, 0);
 
   return (
-    <CartContext.Provider value={{ cart, addToCart, removeFromCart, clearCart, totalItems }}>
+    <CartContext.Provider value={{ cart, addToCart, removeItem, clearCart, totalPrice, totalItems }}>
       {children}
     </CartContext.Provider>
   );
-}
+};

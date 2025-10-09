@@ -1,16 +1,14 @@
 import { Link } from "react-router-dom";
 
-export default function Item({ id, nombre, precio, categoria }) {
+export default function Item({ producto }) {
   return (
-    <div className="border rounded-lg p-4 shadow hover:shadow-lg transition flex flex-col justify-between">
-      <div>
-        <h3 className="text-xl font-bold">{nombre}</h3>
-        <p className="text-gray-300">Precio: €{precio}</p>
-        <p className="text-gray-400 text-sm">{categoria}</p>
-      </div>
+    <div className="bg-gray-700 p-4 rounded shadow">
+      <img src={producto.imagen} alt={producto.nombre} className="mb-2 w-full h-48 object-cover rounded" />
+      <h3 className="font-bold">{producto.nombre}</h3>
+      <p>{producto.precio} €</p>
       <Link
-        to={`/item/${id}`}
-        className="mt-4 bg-orange-800 text-white py-2 px-4 rounded hover:bg-orange-700 text-center"
+        to={`/item/${producto.id}`}
+        className="mt-2 inline-block bg-yellow-300 text-gray-900 px-2 py-1 rounded"
       >
         Ver detalle
       </Link>

@@ -1,38 +1,33 @@
 import { useEffect, useState } from "react";
+import { collection, getDocs, query, where } from "firebase/firestore";
+import { db } from "../utils/firebase.js";
+import Item from "../components/Item.jsx"; 
 import { useParams } from "react-router-dom";
-import productos from "../data/products";
-import ItemList from "../components/ItemList";
-
-const slugify = (text) => text.toLowerCase().replace(/\s+/g, "-");
 
 export default function ItemListContainer() {
-  const [items, setItems] = useState([]);
-  const { categoryId } = useParams();
+  const [productos, setProductos] = useState([]);
+  const { categoryId } = useParams(); 
 
   useEffect(() => {
-    const getProducts = new Promise((resolve) => {
-      setTimeout(() => {
-        if (categoryId) {
-          const filtered = productos.filter(
-            (p) => slugify(p.categoria) === categoryId
-          );
-          resolve(filtered);
-        } else {
-          resolve(productos);
-        }
-      }, 500);
-    });
+    const getProducts = async () => {
+      const colRef = collection(db, "productos");
+      let q = colRef;
+      if (categoryId) {
+        q = query(colRef, where("categoria", "==", categoryId));
+      }
 
-    getProducts.then((res) => setItems(res));
+      const snapshot = await getDocs(q);
+      const items = snapshot.docs.map((doc) => ({ id: doc.id, ...doc.data() }));
+      setProductos(items);
+    };
+    getProducts();
   }, [categoryId]);
 
   return (
-    <div className="max-w-6xl mx-auto p-6">
-      {items.length === 0 ? (
-        <p className="text-center mt-10 text-lg text-orange-700">Cargando productos...</p>
-      ) : (
-        <ItemList items={items} />
-      )}
+    <div className="grid grid-cols-1 md:grid-cols-3 gap-4 p-4">
+      {productos.map((prod) => (
+        <Item key={prod.id} producto={prod} /> 
+      ))}
     </div>
   );
 }
